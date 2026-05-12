@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>Mizoram Disaster Alert System</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow">
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="#">DisasterEye</a>
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/alerts">Alerts</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/about">About</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/map">Map</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/emergency">Emergency</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/chat"> 🤖 AI Assistant</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/report">Report</a>
+</li>
+
+
+
+{% if session.get("user_id") %}
+
+<li class="nav-item">
+<span class="nav-link text-dark">
+<strong>{{session["user_name"] }}</strong>
+</span>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-danger" href="/user_logout">Logout</a>
+</li>
+
+{% else %}
+
+<li class="nav-item">
+<a class="nav-link" href="/login">Login</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/register">Register</a>
+</li>
+
+{% endif %}
+</ul>
+
+</div>
+</nav>
+
+
+<!-- Hero Section -->
+
+<section class="main-hero">
+
+<div class="hero-content">
+<div class="btn-group">
+  
+<a href="/alerts" class="btn1">Latest Updates</a>
+<a href="/map" class="btn2">Disaster Map</a>
+</div>
+</div>
+</section>
+
+
+
+<main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Protecting lives, reducing disaster risk in Mizoram</h1>
+        <p>
+          The Disaster Management &amp; Rehabilitation Department coordinates prevention, preparedness,
+          response and recovery efforts across Mizoram in partnership with districts and line departments.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="window.location.hash='contact'">
+            ☎ Emergency contacts
+          </button>
+          <button class="btn btn-outline" onclick="window.location.hash='plans'">
+            📄 View disaster plans
+          </button>
+          <button class="btn btn-outline" onclick="window.location.hash='alerts'">
+            ⚠ Latest alerts
+          </button>
+        </div>
+      </div>
+      <aside class="hero-side" aria-label="Quick information">
+        <h2>In case of emergency</h2>
+        <ul>
+          <li>Stay calm and follow instructions from local authorities.</li>
+          <li>Move to higher ground in case of heavy rain or flood warning.</li>
+          <li>Keep emergency kit and important documents ready.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="layout">
+      <div>
+        <section id="alerts" class="card" aria-labelledby="alerts-title">
+          <h2 id="alerts-title">Current alerts &amp; advisories</h2>
+          <ul class="alerts-list">
+            <li class="alert-item">
+              <strong>Orange alert: Heavy rainfall &amp; landslide risk</strong>
+              <span class="alert-meta">Issued: 08 April 2026 | Valid for: Aizawl, Lunglei, Serchhip districts</span>
+              <span>Please avoid travel along known landslide-prone roads and follow district administration advisories.</span>
+            </li>
+            <li class="alert-item">
+              <strong>River level monitoring advisory</strong>
+              <span class="alert-meta">Issued: 07 April 2026 | Rivers: Tlawng, Tuirial</span>
+              <span>Communities along riverbanks are advised to stay alert and prepare for possible evacuation orders.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="plans" class="card" aria-labelledby="plans-title">
+          <h2 id="plans-title">Disaster management plans &amp; guidelines</h2>
+          <ul class="plan-list">
+            <li>
+              <a href="#" aria-label="Open Mizoram State Disaster Management Plan 2023 PDF">
+                Mizoram State Disaster Management Plan (SDMP) 2023 – PDF
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                District Disaster Management Plans (DDMPs) – Aizawl, Lunglei, Champhai, others
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                Landslide risk management guidelines for hilly areas
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                Flood preparedness &amp; response standard operating procedures (SOP)</a>
+            </li>
+            <li>
+              <a href="#">
+                School safety and community awareness materials
+              </a>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside>
+        <section id="contact" class="card" aria-labelledby="contact-title">
+          <h2 id="contact-title">Key contacts</h2>
+          <ul class="contact-list">
+            <li><span class="label">Helpline</span> 0389-2342520</li>
+            <li><span class="label">Phone</span> 0389-2342521</li>
+            <li><span class="label">Email</span> mizoramdmr@example.gov.in</li>
+            <li><span class="label">Address</span> Secretariat Complex, Aizawl, Mizoram</li>
+          </ul>
+          <p style="margin-top:0.5rem;font-size:0.8rem;">
+            For district-level emergency numbers, please visit your respective District Disaster Management Authority (DDMA) page.
+          </p>
+        </section>
+
+        <section id="resources" class="card" aria-labelledby="resources-title">
+          <h2 id="resources-title">Quick links &amp; resources</h2>
+          <ul class="link-list">
+            <li><a href="#about">About the Department</a></li>
+            <li><a href="#">NDMA &amp; national guidelines</a></li>
+            <li><a href="#">How to prepare a family emergency kit</a></li>
+            <li><a href="#">Citizen feedback &amp; grievance redressal</a></li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <section id="about" class="card" aria-labelledby="about-title">
+      <h2 id="about-title">About the Department</h2>
+      <p>
+        The Disaster Management &amp; Rehabilitation Department, Government of Mizoram, leads and coordinates
+        disaster risk reduction, preparedness, response and recovery activities across the state. The Department
+        works closely with district administrations, line departments and community organisations to minimise loss of
+        life, property and livelihoods during disasters.
+      </p>
+    </section>
+  </main>
+
+  <footer id="accessibility">
+    <div class="footer-inner">
+      <div>
+        <strong>Disaster Management &amp; Rehabilitation Department, Government of Mizoram</strong><br />
+        Secretariat Complex, Aizawl, Mizoram, India
+      </div>
+      <div>
+        <div>© 2026 Government of Mizoram</div>
+        <div>
+          <a href="#" style="color:#555; text-decoration:none;">Privacy policy</a> ·
+          <a href="#" style="color:#555; text-decoration:none;">Disclaimer</a>
+        </div>
+        <div>Accessibility: This site is designed for readability, keyboard navigation and high contrast.</div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+
+</body>
+</html>
